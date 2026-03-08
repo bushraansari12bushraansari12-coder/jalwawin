@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>JalwaWin – Color Trading Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ========== LOGIN SCREEN ========== -->
+<div id="loginScreen" class="screen active">
+  <div class="login-bg">
+    <div class="login-orb orb1"></div>
+    <div class="login-orb orb2"></div>
+    <div class="login-orb orb3"></div>
+  </div>
+  <div class="login-box">
+    <div class="logo-wrap">
+      <div class="logo-icon">🎰</div>
+      <h1 class="logo-text">JalwaWin</h1>
+      <p class="logo-sub">Color Trading Platform</p>
+    </div>
+    <div class="input-group">
+      <span class="input-icon"><i class="fa fa-mobile-alt"></i></span>
+      <input type="tel" id="phoneInput" placeholder="Enter Mobile Number" maxlength="10"/>
+    </div>
+    <div class="input-group" id="otpGroup" style="display:none;">
+      <span class="input-icon"><i class="fa fa-lock"></i></span>
+      <input type="text" id="otpInput" placeholder="Enter OTP (use 1234)" maxlength="6"/>
+    </div>
+    <div id="recaptcha-container"></div>
+    <button class="btn-login" id="loginBtn" onclick="handleLogin()">
+      <span id="loginBtnText">Send OTP</span>
+    </button>
+    <p class="login-note">Demo Mode: Enter any 10-digit number, OTP = 1234</p>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="appScreen" class="screen">
+
+  <!-- TOP NAV -->
+  <header class="top-bar">
+    <button class="menu-btn" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+    <div class="header-logo">🎰 JalwaWin</div>
+    <div class="header-right">
+      <div class="balance-pill">
+        <i class="fa fa-wallet"></i>
+        <span id="headerBalance">₹0.00</span>
+      </div>
+      <button class="icon-btn" onclick="showScreen('profileScreen')"><i class="fa fa-user-circle"></i></button>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-user">
+        <div class="avatar">👤</div>
+        <div>
+          <div class="sidebar-name" id="sidebarName">Player</div>
+          <div class="sidebar-uid" id="sidebarUID">UID: ---</div>
+        </div>
+      </div>
+      <button onclick="toggleSidebar()" class="close-sidebar"><i class="fa fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <a onclick="navigateTo('homeTab'); toggleSidebar()"><i class="fa fa-home"></i> Home</a>
+      <a onclick="navigateTo('walletTab'); toggleSidebar()"><i class="fa fa-wallet"></i> Wallet</a>
+      <a onclick="navigateTo('historyTab'); toggleSidebar()"><i class="fa fa-history"></i> History</a>
+      <a onclick="navigateTo('referTab'); toggleSidebar()"><i class="fa fa-share-alt"></i> Refer & Earn</a>
+      <a onclick="handleLogout(); toggleSidebar()"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- CONTENT AREA -->
+  <main class="content">
+
+    <!-- ===== HOME TAB ===== -->
+    <div class="tab-content active" id="homeTab">
+
+      <!-- BALANCE CARD -->
+      <div class="balance-card">
+        <div class="balance-label">Wallet Balance</div>
+        <div class="balance-amount" id="balanceDisplay">₹0.00</div>
+        <div class="balance-actions">
+          <button class="btn-deposit" onclick="navigateTo('walletTab')"><i class="fa fa-plus"></i> Deposit</button>
+          <button class="btn-withdraw" onclick="navigateTo('walletTab')"><i class="fa fa-minus"></i> Withdraw</button>
+        </div>
+      </div>
+
+      <!-- ANNOUNCEMENT -->
+      <div class="marquee-bar">
+        <i class="fa fa-bullhorn"></i>
+        <marquee>🎉 Welcome to JalwaWin! | Min Deposit ₹100 | Customer support available 24/7 | Play responsibly!</marquee>
+      </div>
+
+      <!-- GAMES GRID -->
+      <div class="section-title">🎮 All Games</div>
+      <div class="games-grid">
+        <div class="game-card active-game" onclick="navigateTo('wingoTab')">
+          <div class="game-icon">🟢</div>
+          <div class="game-name">WinGo</div>
+          <div class="game-desc">Color Prediction</div>
+          <div class="game-badge">HOT</div>
+        </div>
+        <div class="game-card" onclick="navigateTo('trxTab')">
+          <div class="game-icon">🔷</div>
+          <div class="game-name">TRX Hash</div>
+          <div class="game-desc">Hash Prediction</div>
+          <div class="game-badge new">NEW</div>
+        </div>
+        <div class="game-card" onclick="navigateTo('k3Tab')">
+          <div class="game-icon">🎲</div>
+          <div class="game-name">K3 Lotre</div>
+          <div class="game-desc">Dice Prediction</div>
+          <div class="game-badge">LIVE</div>
+        </div>
+        <div class="game-card" onclick="navigateTo('5dTab')">
+          <div class="game-icon">5️⃣</div>
+          <div class="game-name">5D Lotre</div>
+          <div class="game-desc">5 Digit Game</div>
+          <div class="game-badge">POPULAR</div>
+        </div>
+        <div class="game-card" onclick="navigateTo('aviatorTab')">
+          <div class="game-icon">✈️</div>
+          <div class="game-name">Aviator</div>
+          <div class="game-desc">Crash Game</div>
+          <div class="game-badge new">NEW</div>
+        </div>
+        <div class="game-card" onclick="navigateTo('minesTab')">
+          <div class="game-icon">💣</div>
+          <div class="game-name">Mines</div>
+          <div class="game-desc">Mine Sweeper</div>
+          <div class="game-badge">FUN</div>
+        </div>
+      </div>
+
+      <!-- QUICK STATS -->
+      <div class="section-title">📊 Today's Stats</div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val" id="statWins">0</div>
+          <div class="stat-lbl">Wins</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statLoss">0</div>
+          <div class="stat-lbl">Loss</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statBets">0</div>
+          <div class="stat-lbl">Total Bets</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statProfit">₹0</div>
+          <div class="stat-lbl">Net P&L</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== WINGO TAB ===== -->
+    <div class="tab-content" id="wingoTab">
+      <div class="game-header">
+        <button class="back-btn" onclick="navigateTo('homeTab')"><i class="fa fa-arrow-left"></i></button>
+        <span>WinGo – Color Prediction</span>
+      </div>
+
+      <!-- TIMER MODE SELECTOR -->
+      <div class="mode-tabs">
+        <button class="mode-btn active" onclick="setMode('30s',this)">30 Sec</button>
+        <button class="mode-btn" onclick="setMode('1m',this)">1 Min</button>
+        <button class="mode-btn" onclick="setMode('3m',this)">3 Min</button>
+        <button class="mode-btn" onclick="setMode('5m',this)">5 Min</button>
+      </div>
+
+      <!-- TIMER + PERIOD -->
+      <div class="timer-card">
+        <div class="period-row">
+          <span class="period-label">Period</span>
+          <span class="period-val" id="periodId">20260308100000001</span>
+        </div>
+        <div class="timer-display">
+          <div class="timer-segment" id="t1">0</div>
+          <div class="timer-segment" id="t2">0</div>
+          <div class="timer-dot">:</div>
+          <div class="timer-segment" id="t3">0</div>
+          <div class="timer-segment" id="t4">0</div>
+        </div>
+        <div class="last-result-row">
+          <span>Last Result:</span>
+          <span class="last-num" id="lastResultNum">—</span>
+          <span class="last-color-dot" id="lastResultDot"></span>
+          <span id="lastResultColor">—</span>
+        </div>
+      </div>
+
+      <!-- BETTING PANEL -->
+      <div class="bet-panel">
+        <!-- Color Buttons -->
+        <div class="color-btns">
+          <button class="color-btn green" onclick="selectBet('Green')">Green <small>1.8x</small></button>
+          <button class="color-btn violet" onclick="selectBet('Violet')">Violet <small>4.5x</small></button>
+          <button class="color-btn red" onclick="selectBet('Red')">Red <small>1.8x</small></button>
+        </div>
+
+        <!-- Number Buttons -->
+        <div class="number-btns">
+          <div class="num-row">
+            <button class="num-btn red-bg" onclick="selectBet('0')">0</button>
+            <button class="num-btn green-bg" onclick="selectBet('1')">1</button>
+            <button class="num-btn red-bg" onclick="selectBet('2')">2</button>
+            <button class="num-btn green-bg" onclick="selectBet('3')">3</button>
+            <button class="num-btn red-bg" onclick="selectBet('4')">4</button>
+          </div>
+          <div class="num-row">
+            <button class="num-btn violet-bg" onclick="selectBet('5')">5</button>
+            <button class="num-btn red-bg" onclick="selectBet('6')">6</button>
+            <button class="num-btn green-bg" onclick="selectBet('7')">7</button>
+            <button class="num-btn red-bg" onclick="selectBet('8')">8</button>
+            <button class="num-btn green-bg" onclick="selectBet('9')">9</button>
+          </div>
+        </div>
+
+        <!-- Big / Small -->
+        <div class="bigsmall-btns">
+          <button class="big-btn" onclick="selectBet('Big')">Big (5-9) <span>2x</span></button>
+          <button class="small-btn" onclick="selectBet('Small')">Small (0-4) <span>2x</span></button>
+        </div>
+      </div>
+
+      <!-- BET MODAL -->
+      <div class="bet-modal" id="betModal">
+        <div class="bet-modal-inner">
+          <div class="bet-modal-title">Place Bet</div>
+          <div class="bet-selection" id="betSelectionLabel">—</div>
+          <div class="bet-amount-row">
+            <button onclick="changeBetAmt(-10)">-10</button>
+            <span id="betAmtDisplay">₹10</span>
+            <button onclick="changeBetAmt(10)">+10</button>
+          </div>
+          <div class="quick-amounts">
+            <button onclick="setBetAmt(10)">₹10</button>
+            <button onclick="setBetAmt(50)">₹50</button>
+            <button onclick="setBetAmt(100)">₹100</button>
+            <button onclick="setBetAmt(500)">₹500</button>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeBetModal()">Cancel</button>
+            <button class="btn-confirm" onclick="confirmBet()">Confirm Bet</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-overlay" id="modalOverlay" onclick="closeBetModal()"></div>
+
+      <!-- GAME HISTORY -->
+      <div class="history-section">
+        <div class="history-tabs">
+          <button class="h-tab active" onclick="switchHistoryTab('gameHistory', this)">Game History</button>
+          <button class="h-tab" onclick="switchHistoryTab('myHistory', this)">My Bets</button>
+        </div>
+        <div id="gameHistory">
+          <table class="history-table">
+            <thead>
+              <tr><th>Period</th><th>Number</th><th>Big/Small</th><th>Color</th></tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="4" class="empty-row">No results yet…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="myHistory" style="display:none;">
+          <table class="history-table">
+            <thead>
+              <tr><th>Period</th><th>Bet</th><th>Amount</th><th>Result</th></tr>
+            </thead>
+            <tbody id="myBetBody">
+              <tr><td colspan="4" class="empty-row">No bets yet…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TRX TAB ===== -->
+    <div class="tab-content" id="trxTab">
+      <div class="game-header">
+        <button class="back-btn" onclick="navigateTo('homeTab')"><i class="fa fa-arrow-left"></i></button>
+        <span>TRX Hash Prediction</span>
+      </div>
+      <div class="coming-soon-card">
+        <div class="cs-icon">🔷</div>
+        <div class="cs-title">TRX Hash Game</div>
+        <div class="cs-desc">Predict the last digit of TRX blockchain hash.<br>Coming Soon!</div>
+        <div class="cs-badge">COMING SOON</div>
+      </div>
+    </div>
+
+    <!-- ===== K3 TAB ===== -->
+    <div class="tab-content" id="k3Tab">
+      <div class="game-header">
+        <button class="back-btn" onclick="navigateTo('homeTab')"><i class="fa fa-arrow-left"></i></button>
+        <span>K3 Lotre – Dice Game</span>
+      </div>
+      <div class="timer-card">
+        <div class="period-row">
+          <span class="period-label">Period</span>
+          <span class="period-val" id="k3PeriodId">20260308200000001</span>
+        </div>
+        <div class="timer-display">
+          <div class="timer-segment" id="k3t1">0</div>
+          <div class="timer-segment" id="k3t2">0</div>
+          <div class="timer-dot">:</div>
+          <div class="timer-segment" id="k3t3">0</div>
+          <div class="timer-segment" id="k3t4">0</div>
+        </div>
+      </div>
+      <div class="dice-game">
+        <div class="dice-result" id="diceResult">
+          <span class="die">🎲</span><span class="die">🎲</span><span class="die">🎲</span>
+        </div>
+        <div class="dice-options">
+          <div class="section-title" style="margin:12px 0 6px;">Bet on Sum</div>
+          <div class="dice-sum-btns">
+            <button class="dice-btn" onclick="placeDiceBet('Big', 'sum')">Big (11-18) <span>2x</span></button>
+            <button class="dice-btn" onclick="placeDiceBet('Small', 'sum')">Small (3-10) <span>2x</span></button>
+            <button class="dice-btn" onclick="placeDiceBet('Odd', 'odd')">Odd <span>2x</span></button>
+            <button class="dice-btn" onclick="placeDiceBet('Even', 'even')">Even <span>2x</span></button>
+          </div>
+        </div>
+        <div class="dice-history" id="diceHistory">
+          <div class="section-title" style="margin:16px 0 8px;">Recent Results</div>
+          <div id="diceResultList"><p style="color:#aaa;text-align:center">No results yet</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 5D TAB ===== -->
+    <div class="tab-content" id="5dTab">
+      <div class="game-header">
+        <button class="back-btn" onclick="navigateTo('homeTab')"><i class="fa fa-arrow-left"></i></button>
+        <span>5D Lotre</span>
+      </div>
+      <div class="coming-soon-card">
+        <div class="cs-icon">5️⃣</div>
+        <div class="cs-title">5D Lottery</div>
+        <div class="cs-desc">Predict 5 digits and win big prizes!<br>Launching very soon.</div>
+        <div class="cs-badge">COMING SOON</div>
+      </div>
+    </div>
+
+    <!-- ===== AVIATOR TAB ===== -->
+    <div class="tab-content" id="aviatorTab">
+      <div class="game-header">
+        <button class="back-btn" onclick="navigateTo('homeTab')"><i class="fa fa-arrow-left"></i></button>
+        <span>Aviator – Crash Game</span>
+      </div>
+      <div class="aviator-game">
+        <canvas id="aviatorCanvas" width="340" height="200"></canvas>
+        <div class="avi-multiplier" id="aviMultiplier">1.00x</div>
+        <div class="avi-plane" id="aviPlane">✈️</div>
+        <div class="avi-controls">
+          <input type="number" id="aviBetAmt" placeholder="Bet Amount" min="10" value="10"/>
+          <button class="btn-avi-bet" id="aviBetBtn" onclick="startAviator()">Place Bet & Play</button>
+          <button class="btn-avi-cashout" id="aviCashoutBtn" onclick="cashoutAviator()" disabled>Cash Out</button>
+        </div>
+        <div class="avi-status" id="aviStatus">Enter bet amount and press Play!</div>
+        <div class="section-title" style="margin-top:16px">Recent Crashes</div>
+        <div class="avi-history" id="aviHistory"></div>
+      </div>
+    </div>
+
+    <!-- ===== MINES TAB ===== -->
+    <div class="tab-content" id="minesTab">
+      <div class="game-header">
+        <button class="back-btn" onclick="navigateTo('homeTab')"><i class="fa fa-arrow-left"></i></button>
+        <span>Mines – Minesweeper</span>
+      </div>
+      <div class="mines-game">
+        <div class="mines-info">
+          <div>Bet: <span id="minesBet">₹10</span></div>
+          <div>Multiplier: <span id="minesMulti">1.00x</span></div>
+          <div>Mines: <span id="minesCount">3</span></div>
+        </div>
+        <div class="mines-controls">
+          <input type="number" id="minesBetAmt" placeholder="Bet Amount" min="10" value="10"/>
+          <select id="minesCountSelect">
+            <option value="1">1 Mine</option>
+            <option value="3" selected>3 Mines</option>
+            <option value="5">5 Mines</option>
+            <option value="10">10 Mines</option>
+          </select>
+          <button class="btn-mines-start" onclick="startMines()">Start Game</button>
+          <button class="btn-mines-cashout" id="minesCashoutBtn" onclick="cashoutMines()" disabled>Cash Out (<span id="cashoutAmt">₹0</span>)</button>
+        </div>
+        <div class="mines-grid" id="minesGrid"></div>
+        <div class="mines-status" id="minesStatus">Set your bet and start!</div>
+      </div>
+    </div>
+
+    <!-- ===== WALLET TAB ===== -->
+    <div class="tab-content" id="walletTab">
+      <div class="game-header">
+        <button class="back-btn" onclick="navigateTo('homeTab')"><i class="fa fa-arrow-left"></i></button>
+        <span>Wallet</span>
+      </div>
+      <div class="wallet-card">
+        <div class="wallet-bal-label">Total Balance</div>
+        <div class="wallet-bal" id="walletBalance">₹0.00</div>
+      </div>
+      <div class="wallet-actions">
+        <div class="wallet-section">
+          <h3><i class="fa fa-plus-circle"></i> Deposit</h3>
+          <div class="deposit-options">
+            <button class="dep-btn" onclick="quickDeposit(100)">₹100</button>
+            <button class="dep-btn" onclick="quickDeposit(500)">₹500</button>
+            <button class="dep-btn" onclick="quickDeposit(1000)">₹1000</button>
+            <button class="dep-btn" onclick="quickDeposit(5000)">₹5000</button>
+          </div>
+          <div class="custom-deposit">
+            <input type="number" id="depositAmt" placeholder="Custom Amount" min="100"/>
+            <button class="btn-dep-confirm" onclick="depositCustom()">Deposit Now</button>
+          </div>
+          <p class="wallet-note">⚠️ Demo Mode: Deposits add to virtual balance</p>
+        </div>
+        <div class="wallet-section">
+          <h3><i class="fa fa-minus-circle"></i> Withdraw</h3>
+          <div class="withdraw-form">
+            <input type="text" placeholder="Bank Account / UPI ID"/>
+            <input type="number" id="withdrawAmt" placeholder="Amount (Min ₹200)" min="200"/>
+            <button class="btn-withdraw-confirm" onclick="withdrawReq()">Request Withdrawal</button>
+          </div>
+          <p class="wallet-note">⚠️ Demo Mode: Withdrawals not processed</p>
+        </div>
+      </div>
+
+      <!-- Transaction History -->
+      <div class="section-title">Transaction History</div>
+      <div id="txnList">
+        <div class="empty-txn">No transactions yet</div>
+      </div>
+    </div>
+
+    <!-- ===== HISTORY TAB ===== -->
+    <div class="tab-content" id="historyTab">
+      <div class="game-header">
+        <button class="back-btn" onclick="navigateTo('homeTab')"><i class="fa fa-arrow-left"></i></button>
+        <span>Bet History</span>
+      </div>
+      <div class="full-history" id="fullHistoryList">
+        <p style="color:#aaa;text-align:center;padding:30px">No bet history yet</p>
+      </div>
+    </div>
+
+    <!-- ===== REFER TAB ===== -->
+    <div class="tab-content" id="referTab">
+      <div class="game-header">
+        <button class="back-btn" onclick="navigateTo('homeTab')"><i class="fa fa-arrow-left"></i></button>
+        <span>Refer & Earn</span>
+      </div>
+      <div class="refer-card">
+        <div class="refer-icon">🎁</div>
+        <h2>Invite Friends & Earn</h2>
+        <p>Earn ₹50 for each friend who deposits ₹500+</p>
+        <div class="refer-code-box">
+          <span id="referCode">JALWA2026</span>
+          <button onclick="copyReferCode()"><i class="fa fa-copy"></i></button>
+        </div>
+        <button class="btn-share-refer" onclick="shareRefer()"><i class="fa fa-share-alt"></i> Share Now</button>
+        <div class="refer-stats">
+          <div class="refer-stat">
+            <div class="ref-val">0</div>
+            <div class="ref-lbl">Friends Invited</div>
+          </div>
+          <div class="refer-stat">
+            <div class="ref-val">₹0</div>
+            <div class="ref-lbl">Total Earned</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="navigateTo('homeTab')" id="navHome">
+      <i class="fa fa-home"></i><span>Home</span>
+    </button>
+    <button class="nav-btn" onclick="navigateTo('wingoTab')" id="navWingo">
+      <i class="fa fa-gamepad"></i><span>Games</span>
+    </button>
+    <button class="nav-btn" onclick="navigateTo('walletTab')" id="navWallet">
+      <i class="fa fa-wallet"></i><span>Wallet</span>
+    </button>
+    <button class="nav-btn" onclick="navigateTo('historyTab')" id="navHistory">
+      <i class="fa fa-history"></i><span>History</span>
+    </button>
+    <button class="nav-btn" onclick="navigateTo('referTab')" id="navRefer">
+      <i class="fa fa-gift"></i><span>Refer</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- RESULT POPUP -->
+<div class="result-popup" id="resultPopup">
+  <div class="result-popup-inner">
+    <div class="result-popup-icon" id="resultIcon">🎉</div>
+    <div class="result-popup-title" id="resultTitle">Result!</div>
+    <div class="result-popup-num" id="resultNum">5</div>
+    <div class="result-popup-color" id="resultColorText">Green</div>
+    <div class="result-popup-msg" id="resultMsg">Better luck next time!</div>
+    <button class="result-close-btn" onclick="closeResultPopup()">OK</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
